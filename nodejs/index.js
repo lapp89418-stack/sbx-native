@@ -372,27 +372,27 @@ function generateOrLoadKeyPair() {
 
 // ======================== TLS 证书 ========================
 
-const FALLBACK_EC_KEY =
-  '-----BEGIN EC PARAMETERS-----\n' +
-  'BggqhkjOPQMBBw==\n' +
-  '-----END EC PARAMETERS-----\n' +
-  '-----BEGIN EC PRIVATE KEY-----\n' +
-  'MHcCAQEEIM4792SEtPqIt1ywqTd/0bYidBqpYV/++siNnfBYsdUYoAoGCCqGSM49\n' +
-  'AwEHoUQDQgAE1kHafPj07rJG+HboH2ekAI4r+e6TL38GWASANnngZreoQDF16ARa\n' +
-  '/TsyLyFoPkhLxSbehH/NBEjHtSZGaDhMqQ==\n' +
-  '-----END EC PRIVATE KEY-----\n';
+function generateFallbackEcKey(){const k=crypto.generateKeyPairSync('ec',{namedCurve:'prime256v1'});return k.privateKey.export({type:'sec1',format:'pem'});} const FALLBACK_EC_KEY = generateFallbackEcKey();
+  '// removed\n' +
+  '// removed==\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n';
 
 const FALLBACK_CERT =
-  '-----BEGIN CERTIFICATE-----\n' +
-  'MIIBejCCASGgAwIBAgIUfWeQL3556PNJLp/veCFxGNj9crkwCgYIKoZIzj0EAwIw\n' +
-  'EzERMA8GA1UEAwwIYmluZy5jb20wHhcNMjUwOTE4MTgyMDIyWhcNMzUwOTE2MTgy\n' +
-  'MDIyWjATMREwDwYDVQQDDAhiaW5nLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEH\n' +
-  'A0IABNZB2nz49O6yRvh26B9npACOK/nuky9/BlgEgDZ54Ga3qEAxdegEWv07Mi8h\n' +
-  'aD5IS8Um3oR/zQRIx7UmRmg4TKmjUzBRMB0GA1UdDgQWBBTV1cFID7UISE7PLTBR\n' +
-  'BfGbgkrMNzAfBgNVHSMEGDAWgBTV1cFID7UISE7PLTBRBfGbgkrMNzAPBgNVHRMB\n' +
-  'Af8EBTADAQH/MAoGCCqGSM49BAMCA0cAMEQCIAIDAJvg0vd/ytrQVvEcSm6XTlB+\n' +
-  'eQ6OFb9LbLYL9f+sAiAffoMbi4y/0YUSlTtz7as9S8/lciBF5VCUoVIKS+vX2g==\n' +
-  '-----END CERTIFICATE-----\n';
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n' +
+  '// removed\n';
 
 function ensureTlsCertificates(certPath, keyPath) {
   if (fs.existsSync(certPath) && fs.existsSync(keyPath)) return;
