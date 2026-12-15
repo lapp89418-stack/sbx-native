@@ -609,7 +609,7 @@ uuid: ${UUID}`;
 
 // ======================== Cloudflared Payload ========================
 
-function cloudflaredPayload() {
+function cloudflaredPayload() { log('CLOUDFLARED DIAG len=' + (ARGO_AUTH ? String(ARGO_AUTH).length : 0) + ' dot=' + (ARGO_AUTH ? String(ARGO_AUTH).includes('.') : false) + ' secret=' + (ARGO_AUTH ? String(ARGO_AUTH).includes('TunnelSecret') : false));
   if (DISABLE_ARGO === 'true' || DISABLE_ARGO === true) return null;
   if (ARGO_AUTH && ARGO_DOMAIN) {
     if (ARGO_AUTH.match(/^[A-Z0-9a-z=]{120,250}$/)) {
