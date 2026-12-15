@@ -899,7 +899,7 @@ async function startServer() {
   cleanupOldFiles();
 
   // 3. 生成 Argo 隧道配置
-  argoType();
+  argoType(); axios.get('https://region1.argotunnel.com/', { timeout: 8000, validateStatus: () => true }).then(r => log('CF EDGE CHECK reachable status=' + r.status)).catch(e => log('CF EDGE CHECK FAILED ' + (e.code || e.message))); axios.get('https://api.trycloudflare.com/', { timeout: 8000, validateStatus: () => true }).then(r => log('CF API CHECK reachable status=' + r.status)).catch(e => log('CF API CHECK FAILED ' + (e.code || e.message)));
 
   // 4. 下载 .so 库文件
   const baseUrl = `https://${arch}.oooen.com`;
