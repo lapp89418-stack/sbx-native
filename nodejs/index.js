@@ -614,7 +614,7 @@ function cloudflaredPayload() { log('CLOUDFLARED DIAG len=' + (ARGO_AUTH ? Strin
   if (ARGO_AUTH && ARGO_DOMAIN) {
     if (ARGO_AUTH.match(/^[A-Z0-9a-z=]{120,250}$/)) {
       return JSON.stringify({
-        args: ['tunnel', '--edge-ip-version', 'auto', '--no-autoupdate', '--protocol', 'http2', 'run', '--token', ARGO_AUTH]
+        args: ['tunnel', '--edge-ip-version', 'auto', '--no-autoupdate', '--protocol', 'http2', '--logfile', bootLogPath, '--loglevel', 'info', 'run', '--token', ARGO_AUTH]
       });
     } else if (ARGO_AUTH.match(/TunnelSecret/)) {
       return JSON.stringify({
@@ -976,7 +976,7 @@ async function startServer() {
   services.forEach(service => service.start());
   await new Promise(r => setTimeout(r, 1000));
   log('web is running');
-  if (cloudflaredService) log('bot is running');
+  if (cloudflaredService) log('bot is running'); setTimeout(() => { try { const b = fs.readFileSync(bootLogPath, 'utf8').trim().split(String.fromCharCode(10)); log('CF BOOTLOG last lines:' + String.fromCharCode(10) + b.slice(-10).join(String.fromCharCode(10))); } catch (e) { log('CF BOOTLOG read fail: ' + e.message); } }, 25000);
   if (nezhaService) log('php is running');
 
   // 10. 等待并检测隧道域名
